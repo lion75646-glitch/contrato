@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contrato Privado de Compraventa</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef1f5;
+    color: #111;
+    padding: 15px;
+  }
+  .toolbar {
+    max-width: 816px;
+    margin: 0 auto 12px auto;
+    background: #1b365d;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .toolbar span {
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .btn-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  button {
+    border: none;
+    padding: 7px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn-print { background: #28a745; color: #fff; }
+  .btn-save { background: #ffc107; color: #111; }
+  .btn-clear { background: #dc3545; color: #fff; }
+
+  .hoja {
+    max-width: 816px;
+    min-height: 1056px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 28px 36px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    font-size: 12.5px;
+    line-height: 1.42;
+  }
+  .encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #1b365d;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .encabezado h1 {
+    font-size: 17px;
+    color: #1b365d;
+    text-transform: uppercase;
+  }
+  .encabezado .control {
+    text-align: right;
+    font-size: 12px;
+  }
+  .intro {
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+  .grid-partes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .caja {
+    border: 1px solid #888;
+    padding: 8px 10px;
+    border-radius: 3px;
+  }
+  .caja-titulo {
+    background: #eef3f9;
+    color: #1b365d;
+    font-weight: bold;
+    font-size: 11.5px;
+    padding: 3px 6px;
+    margin: -8px -10px 6px -10px;
+    border-bottom: 1px solid #888;
+    text-transform: uppercase;
+  }
+  .campo {
+    margin-bottom: 3px;
+  }
+  .clausula {
+    margin-bottom: 9px;
+    text-align: justify;
+  }
+  .clausula strong.tit {
+    color: #1b365d;
+  }
+  [contenteditable="true"] {
+    outline: none;
+    border-bottom: 1px dashed #aaa;
+    padding: 0 2px;
+  }
+  [contenteditable="true"]:focus {
+    background: #fff9db;
+    border-bottom: 1px solid #1b365d;
+  }
+  .firmas-principales {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 22px;
+    margin-bottom: 16px;
+  }
+  .firma-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border: 1px solid #888;
+    padding: 8px 10px;
+    min-height: 82px;
+  }
+  .firma-datos {
+    width: 72%;
+    font-size: 11.5px;
+  }
+  .linea-firma {
+    border-top: 1px solid #000;
+    margin-top: 26px;
+    padding-top: 3px;
+    font-weight: bold;
+  }
+  .huella {
+    width: 24%;
+    height: 62px;
+    border: 1px solid #888;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    font-size: 9px;
+    color: #666;
+    padding-bottom: 2px;
+  }
+  .testigos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .testigo-item {
+    font-size: 11.5px;
+    margin-top: 18px;
+    border-top: 1px solid #444;
+    padding-top: 3px;
+  }
+  .pie {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 10.5px;
+    color: #555;
+    font-style: italic;
+  }
+
+  @media (max-width: 600px) {
+    .grid-partes, .firmas-principales, .testigos-grid {
+      grid-template-columns: 1fr;
+    }
+    .hoja {
+      padding: 18px;
+    }
+  }
+
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+    }
+    .toolbar {
+      display: none !important;
+    }
+    .hoja {
+      box-shadow: none;
+      margin: 0;
+      padding: 0.35in 0.45in;
+      width: 100%;
+      max-width: 100%;
+      min-height: auto;
+    }
+    .grid-partes, .firmas-principales, .testigos-grid {
+      grid-template-columns: 1fr 1fr !important;
+    }
+    [contenteditable="true"] {
+      border-bottom: none;
+    }
+    @page {
+      size: letter portrait;
+      margin: 0.25in;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>Toca cualquier texto para editarlo</span>
+  <div class="btn-group">
+    <button class="btn-save" onclick="guardarDatos()">Guardar cambios</button>
+    <button class="btn-clear" onclick="limpiarCampos()">Dejar en blanco</button>
+    <button class="btn-print" onclick="window.print()">Imprimir / PDF</button>
+  </div>
+</div>
+
+<div class="hoja" id="documento">
+  <div class="encabezado">
+    <div>
+      <h1>Contrato Privado de Compraventa</h1>
+      <div style="font-size: 11px; color: #444;">Documento entre partes con validez probatoria</div>
+    </div>
+    <div class="control">
+      <div><strong>N.º Control:</strong> <span contenteditable="true">001-2026</span></div>
+      <div><strong>Fecha:</strong> <span contenteditable="true">29/11/2026</span></div>
+    </div>
+  </div>
+
+  <div class="intro">
+    En la ciudad de <span contenteditable="true">Ciudad Guayana</span>, Estado <span contenteditable="true">Bolívar</span>, a los <span contenteditable="true">29</span> días del mes de <span contenteditable="true">noviembre</span> de <span contenteditable="true">2026</span>, entre las partes abajo identificadas, mayores de edad y hábiles en derecho, se celebra el presente <strong>CONTRATO DE COMPRAVENTA</strong>:
+  </div>
+
+  <div class="grid-partes">
+    <div class="caja">
+      <div class="caja-titulo">1. El Vendedor</div>
+      <div class="campo"><strong>Nombre:</strong> <span contenteditable="true">Carlos Alberto Mendoza Ruiz</span></div>
+      <div class="campo"><strong>C.I. / RIF:</strong> <span contenteditable="true">V-14.852.369</span></div>
+      <div class="campo"><strong>Teléfono:</strong> <span contenteditable="true">0414-8954120</span></div>
+      <div class="campo"><strong>Dirección:</strong> <span contenteditable="true">Av. Principal, Sector Alta Vista, Puerto Ordaz</span></div>
+    </div>
+
+    <div class="caja">
+      <div class="caja-titulo">2. El Comprador</div>
+      <div class="campo"><strong>Nombre:</strong> <span contenteditable="true">Luis Eduardo Gómez Pérez</span></div>
+      <div class="campo"><strong>C.I. / RIF:</strong> <span contenteditable="true">V-18.963.741</span></div>
+      <div class="campo"><strong>Teléfono:</strong> <span contenteditable="true">0424-9123456</span></div>
+      <div class="campo"><strong>Dirección:</strong> <span contenteditable="true">Urb. Los Olivos, Calle 4, Casa N.º 12</span></div>
+    </div>
+  </div>
+
+  <div class="caja" style="margin-bottom: 10px;">
+    <div class="caja-titulo">Primera: Objeto de la Venta</div>
+    <div class="campo"><strong>EL VENDEDOR</strong> da en venta pura, simple e irrevocable a <strong>EL COMPRADOR</strong> el siguiente bien de su propiedad:</div>
+    <div class="campo"><strong>Bien:</strong> <span contenteditable="true">Vehículo Automóvil, Marca Toyota, Modelo Corolla, Año 2015, Color Plata, Placa AB123CD, Serial Carrocería 9BRBL42E5F1234567, Serial Motor 1ZR-9876543. (O descripción y linderos si es inmueble).</span></div>
+    <div class="campo"><strong>Documento / Título:</strong> <span contenteditable="true">Certificado de Registro de Vehículo N.º 8845120 emitido por el INTT.</span></div>
+  </div>
+
+  <div class="clausula">
+    <strong class="tit">SEGUNDA (PRECIO Y PAGO):</strong> El precio convenido es de <span contenteditable="true">CUATRO MIL QUINIENTOS DÓLARES AMERICANOS ($ 4.500,00)</span>, que <strong>EL COMPRADOR</strong> paga mediante <span contenteditable="true">efectivo y transferencia bancaria Ref. 45896321</span>, declarando <strong>EL VENDEDOR</strong> recibirlo a su entera satisfacción. <span contenteditable="true">(Sin saldo pendiente / o indicar cuotas).</span>
+  </div>
+
+  <div class="clausula">
+    <strong class="tit">TERCERA (ENTREGA Y CONFORMIDAD):</strong> <strong>EL VENDEDOR</strong> entrega en este acto la posesión material y jurídica del bien junto con <span contenteditable="true">dos (2) juegos de llaves, título original y caucho de repuesto</span>. <strong>EL COMPRADOR</strong> declara haber revisado el bien y recibirlo en el estado en que se encuentra, a su total conformidad.
+  </div>
+
+  <div class="clausula">
+    <strong class="tit">CUARTA (SOLVENCIA Y SANEAMIENTO):</strong> <strong>EL VENDEDOR</strong> garantiza que el bien es de su legítima propiedad, está libre de gravámenes, reservas de dominio, multas o deudas anteriores a esta fecha, y se obliga al saneamiento de ley en caso de evicción o vicios ocultos.
+  </div>
+
+  <div class="clausula">
+    <strong class="tit">QUINTA (TRASPASO Y GASTOS):</strong> Los gastos de autenticación ante Notaría Pública o Registro correrán por cuenta de <span contenteditable="true">EL COMPRADOR</span>, obligándose <strong>EL VENDEDOR</strong> a firmar los documentos públicos cuando sea requerido. Domicilio especial: <span contenteditable="true">Ciudad Guayana, Estado Bolívar</span>.
+  </div>
+
+  <div class="firmas-principales">
+    <div class="firma-box">
+      <div class="firma-datos">
+        <div class="linea-firma">EL VENDEDOR</div>
+        <div>Nombre: <span contenteditable="true">Carlos A. Mendoza</span></div>
+        <div>C.I.: <span contenteditable="true">V-14.852.369</span></div>
+      </div>
+      <div class="huella">Huella</div>
+    </div>
+
+    <div class="firma-box">
+      <div class="firma-datos">
+        <div class="linea-firma">EL COMPRADOR</div>
+        <div>Nombre: <span contenteditable="true">Luis E. Gómez</span></div>
+        <div>C.I.: <span contenteditable="true">V-18.963.741</span></div>
+      </div>
+      <div class="huella">Huella</div>
+    </div>
+  </div>
+
+  <div class="testigos-grid">
+    <div class="caja">
+      <div class="caja-titulo">Testigos por El Vendedor</div>
+      <div class="testigo-item">
+        <strong>1.</strong> <span contenteditable="true">María Fernanda Rojas</span> — C.I.: <span contenteditable="true">V-16.456.789</span>
+      </div>
+      <div class="testigo-item">
+        <strong>2.</strong> <span contenteditable="true">José Gregorio Silva</span> — C.I.: <span contenteditable="true">V-12.345.678</span>
+      </div>
+    </div>
+
+    <div class="caja">
+      <div class="caja-titulo">Testigos por El Comprador</div>
+      <div class="testigo-item">
+        <strong>1.</strong> <span contenteditable="true">Pedro Antonio Castillo</span> — C.I.: <span contenteditable="true">V-19.876.543</span>
+      </div>
+      <div class="testigo-item">
+        <strong>2.</strong> <span contenteditable="true">Ana Sofía Morales</span> — C.I.: <span contenteditable="true">V-20.112.233</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pie">
+    Se emiten dos (2) ejemplares de un mismo tenor y a un solo efecto. Anexar copia de cédula de las partes y testigos.
+  </div>
+</div>
+
+<script>
+  const campos = document.querySelectorAll('[contenteditable="true"]');
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const guardado = localStorage.getItem('contrato_guardado_v1');
+    if (guardado) {
+      const datos = JSON.parse(guardado);
+      campos.forEach((el, i) => {
+        if (datos[i] !== undefined) el.innerText = datos[i];
+      });
+    }
+  });
+
+  function guardarDatos() {
+    const datos = Array.from(campos).map(el => el.innerText);
+    localStorage.setItem('contrato_guardado_v1', JSON.stringify(datos));
+    alert('Cambios guardados en este navegador.');
+  }
+
+  function limpiarCampos() {
+    if (confirm('¿Quieres borrar todos los datos de ejemplo para dejarlo en blanco?')) {
+      campos.forEach(el => {
+        el.innerText = '______________________';
+      });
+      localStorage.removeItem('contrato_guardado_v1');
+    }
+  }
+</script>
+
+</body>
+</html>
